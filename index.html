@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EDSE 150 • Interactive Syllabus</title>
+  <style>
+    :root {
+      --primary: #c00404;
+      --accent: #222222;
+      --bg: #fafafa;
+    }
+    html, body { margin:0; padding:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color:#222; }
+    header { background: var(--primary); color:white; padding: 18px 16px; }
+    header h1 { margin:0; font-size: 1.4rem; line-height:1.2; }
+    header p { margin:.25rem 0 0; opacity:.9 }
+    .bar { display:flex; flex-wrap:wrap; gap:8px; padding:10px 16px; background:#fff; border-bottom:1px solid #ececec; position:sticky; top:0; z-index:5; }
+    .bar button { border:1px solid #ddd; background:white; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:600; }
+    .bar button.active { background: var(--primary); color:white; border-color: var(--primary); }
+    main { max-width:1000px; margin: 18px auto 48px; padding: 0 16px; }
+    section { display:none; }
+    section.active { display:block; }
+    h2 { margin-top:1.2rem; border-left:6px solid var(--primary); padding-left:.6rem; }
+    .grid { display:grid; gap:16px; }
+    @media (min-width:800px) { .grid.cols-2 { grid-template-columns: 1fr 1fr; } }
+    .card { background:white; border:1px solid #eee; border-radius:12px; padding:16px; box-shadow:0 1px 0 rgba(0,0,0,.04); }
+    .muted { color:#555; }
+    details { background:white; border:1px solid #eee; border-radius:10px; padding:12px 14px; margin:10px 0; }
+    details summary { font-weight:700; cursor:pointer; }
+    table { width:100%; border-collapse: collapse; background:white; border-radius:12px; overflow:hidden; }
+    th, td { padding:10px 12px; border-bottom:1px solid #eee; text-align:left; vertical-align:top; }
+    th { background:#f7f7f7; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; background:#f1f1f1; font-size:.8rem; }
+    .btn { display:inline-block; border:1px solid var(--primary); color:var(--primary); background:white; padding:8px 12px; border-radius:8px; text-decoration:none; cursor:pointer; font-weight:600; }
+    .btn.primary { background: var(--primary); color:white; }
+    .qa { margin:10px 0; }
+    .qa label { display:block; margin:6px 0; }
+    .correct { color: #0a7f00; font-weight:700; }
+    .wrong { color:#9b0000; font-weight:700; }
+    .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .flashcard { background:white; border:1px dashed #ddd; border-radius:12px; padding:16px; cursor:pointer; user-select:none; transition:transform .12s ease; }
+    .flashcard:hover { transform: scale(1.01); }
+    .drag-area { display:grid; gap:12px; grid-template-columns: 1fr 1fr; }
+    .draggable, .dropzone { background:white; border:1px solid #ddd; padding:10px; border-radius:8px; min-height:46px; }
+    .draggable { cursor:grab; }
+    .dropzone.highlight { outline:2px dashed var(--primary); }
+    .kudos { display:none; margin-top:10px; padding:10px 12px; background:#e8f6ea; border:1px solid #cfe9d4; border-radius:8px; }
+    .badge { display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid #eee; padding:8px 12px; border-radius:999px; }
+    .badge .dot { width:8px; height:8px; border-radius:50%; background:var(--primary); }
+    footer { border-top:1px solid #eee; margin-top:28px; padding:16px; text-align:center; font-size:.9rem; color:#666; }
+    .note { padding:10px 12px; border-left:4px solid var(--primary); background:#fff8f8; }
+    .progress { height:10px; background:#eee; border-radius:999px; overflow:hidden; }
+    .progress > div { height:100%; background: var(--primary); width:0%; transition: width .3s ease; }
+    .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background:#f2f2f2; border-radius:6px; padding:2px 6px; }
+    .small { font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <header role="banner">
+    <h1>EDSE 150 • Basic Concepts of Secondary Education</h1>
+    <p class="small">Interactive syllabus • Fall 2025 • Ball State University</p>
+  </header>
+
+  <nav class="bar" aria-label="Section navigation">
+    <button data-tab="overview" class="active">Overview</button>
+    <button data-tab="assignments">Assignments</button>
+    <button data-tab="calendar">Calendar</button>
+    <button data-tab="games">Games</button>
+  </nav>
+
+  <main>
+    <section id="overview" class="active" aria-labelledby="Overview">
+      <div class="grid cols-2">
+        <div class="card">
+          <h2>Instructor & Course Info</h2>
+          <p><strong>Instructor:</strong> Dr. Henry Yu</p>
+          <p><strong>Office:</strong> TC 357 &nbsp;&nbsp; <strong>Phone:</strong> (765) 285-2719</p>
+          <p><strong>Email:</strong> <a href="mailto:henry.yu@bsu.edu">henry.yu@bsu.edu</a></p>
+          <p><strong>Office Hours:</strong> Noon–1:00 PM (Mon or Wed) or by appointment</p>
+          <p><strong>Section:</strong> M/W/F 9:00–9:50 • Room TC 722</p>
+          <div class="note small">Tip: click the <span class="kbd">Games</span> tab to test yourself on key policies and dates.</div>
+        </div>
+        <div class="card">
+          <h2>Course Description</h2>
+          <p>An introduction to the process of becoming a secondary teacher. You’ll begin forming your professional identity, build a foundational knowledge base for teaching, and engage with technology throughout the learning process. Clinical experiences help you observe and demonstrate initial core teaching practices.</p>
+          <p class="muted small">InTASC principles and Highly Effective Practices are emphasized.</p>
+        </div>
+      </div>
+
+      <h2>Essential Questions</h2>
+      <details open>
+        <summary>Show / hide questions</summary>
+        <ul>
+          <li>Why teach? What is school and what is it for?</li>
+          <li>How do learner characteristics inform lessons, activities, and assessments?</li>
+          <li>What’s the difference between management and discipline?</li>
+          <li>How do we remove barriers to learning and sustain innovation with technology?</li>
+          <li>What are the prevailing philosophies of education? What’s yours?</li>
+        </ul>
+      </details>
+
+      <h2>Enduring Understandings</h2>
+      <ul>
+        <li>Learning to teach is a career‑long undertaking.</li>
+        <li>Every teacher designs environments and instruction that meet diverse learners’ needs.</li>
+        <li>Effective teaching draws on a wide range of knowledge, skills, and dispositions.</li>
+      </ul>
+
+      <h2>Clinical Experience (Field)</h2>
+      <div class="card">
+        <p><strong>Requirement:</strong> ~1 hour/week for at least 10 weeks in a middle or high school classroom. You’ll observe, assist with planning and small‑group instruction, complete 4 analysis papers, and maintain a field log.</p>
+        <p class="pill">Pass/Fail • <strong>Background check</strong> (CastleBranch) and <strong>EduRisk training</strong> required before placement.</p>
+        <p class="muted small">*Failure to complete clinical experience results in failing the course.</p>
+      </div>
+
+      <h2>Key Policies</h2>
+      <details>
+        <summary>Late Work</summary>
+        <p>Assignments are due by <strong>11:59 PM</strong> on the assigned date via Canvas unless noted. Without prior approval via the linked Google form, late work is penalized <strong>½ letter grade per day</strong> and not accepted after two weeks.</p>
+      </details>
+      <details>
+        <summary>Grading & Minimum</summary>
+        <p>A = 90–100, B = 80–89, C = 75–79, C‑ = 70–74.9, D = 60–69, F &lt; 60. You must earn at least a <strong>C</strong> to pass EDSE 150 (course may be repeated once).</p>
+      </details>
+      <details>
+        <summary>Submission Format</summary>
+        <p>Unless otherwise noted, submit Word documents <strong>.doc/.docx</strong> to Canvas assignment links in each module.</p>
+      </details>
+
+      <h2>Progress</h2>
+      <div class="progress" aria-label="Progress toward site mastery">
+        <div id="progressBar"></div>
+      </div>
+      <p class="small muted">Progress is saved only in your browser (local device).</p>
+    </section>
+
+    <section id="assignments" aria-labelledby="Assignments">
+      <h2>Major Assignments</h2>
+      <table>
+        <thead><tr><th>Assignment</th><th>When</th><th>Points</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Letter of Introduction</td><td>August 2025</td><td>50</td><td>Share prior experiences, beliefs, goals; provided to mentor teacher.</td></tr>
+          <tr><td>Accountability Group: Reading Facilitation</td><td>Weeks 4, 6, 9, 11, 14</td><td>100</td><td>25–30 min dialogue/activity, equitable participation; share reading 5 days prior.</td></tr>
+          <tr><td>Accountability Group: Case Study Presentation</td><td>Week 13 (in class)</td><td>100</td><td>Analyze and present a case that applies theory to practice.</td></tr>
+          <tr><td>Field Observation Analysis Papers (×4)</td><td>See dates below</td><td>200 total</td><td>1000–1500 words each connecting observations to course lenses.</td></tr>
+          <tr><td>Philosophy of Education (Rough → Final)</td><td>Rough 8/31 • Final 11/30</td><td>50 (final)</td><td>Draft early; revise with learning across term.</td></tr>
+          <tr><td>Lesson Plan (Drafts → Final)</td><td>First draft due 10/23; final 11/16</td><td>50</td><td>Template provided; peer feedback required.</td></tr>
+          <tr><td>Educational Portfolio</td><td>12/8</td><td>400</td><td>Web‑based; aligned to InTASC standards and growth.</td></tr>
+          <tr><td>ISTE Module</td><td>12/8</td><td>Completion</td><td>Professional Learning Networks (ISTE 2.1 a,b,c).</td></tr>
+          <tr><td>Self‑evaluation: Disposition Rubric (Stage 1)</td><td>12/8</td><td>Completion</td><td>Reflect on professional dispositions.</td></tr>
+          <tr><td>Field Experience Log</td><td>12/8</td><td>Completion</td><td>10 observations verified by mentor signature.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Field Observation Paper Dates</h3>
+      <ul>
+        <li>#1 Classroom Culture & Climate — <strong>9/28/25</strong></li>
+        <li>#2 Classroom Management — <strong>10/21</strong></li>
+        <li>#3 Cultural Sustaining Pedagogy — <strong>11/9</strong></li>
+        <li>#4 Lesson Planning, Implementation & Assessment — <strong>11/23/25</strong></li>
+      </ul>
+      <p class="muted small">Exact dates and any changes are announced in class and Canvas.</p>
+    </section>
+
+    <section id="calendar" aria-labelledby="Calendar">
+      <h2>Course Calendar (Highlights)</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Weeks 1–4</h3>
+          <ul>
+            <li>Welcome & Community Building • Background Check & EduRisk training</li>
+            <li>Gen Alpha, OTES, edTPA, TK20 • Philosophy (rough draft 8/31)</li>
+            <li>Professional identity, portfolios, dispositions • Meet & Greet</li>
+            <li>Why teach? What is school for? • Accountability Group #1 facilitation</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Weeks 5–8</h3>
+          <ul>
+            <li>Culturally sustaining teaching • Classroom climate/management</li>
+            <li>Learners & learning; disengagement • <strong>Field Paper #1 due 9/28/25</strong></li>
+            <li>Learning profiles, grit, metacognition</li>
+            <li>Standards, curriculum, Indiana GPS diploma • Fall Break</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Weeks 9–12</h3>
+          <ul>
+            <li>Objectives & Essential Questions • Accountability Group #3</li>
+            <li><strong>Field Paper #2 due 10/21</strong> • Lesson Plan draft due 10/23</li>
+            <li>Pedagogy & HLPs • <strong>Field Paper #3 due 11/9</strong></li>
+            <li>Technology in the classroom • AI & Triple E • Final lesson plan 11/16</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Weeks 13–Finals</h3>
+          <ul>
+            <li>Ethics & law • Accountability Group case studies (in class)</li>
+            <li>Philosophy foundations • <strong>Field Paper #4 due 11/23/25</strong></li>
+            <li>History of U.S. schooling • Philosophy Final due 11/30</li>
+            <li>Final week: Portfolio, ISTE module, Dispositions, Field Log all due <strong>12/8</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="games" aria-labelledby="Games">
+      <h2>Games & Practice</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Syllabus Quest (10 Questions)</h3>
+          <div id="quiz"></div>
+          <button class="btn primary" id="gradeQuiz">Check Answers</button>
+          <div id="quizResult" class="kudos"></div>
+        </div>
+        <div class="card">
+          <h3>Drag & Match: Assignments ↔ Due Dates</h3>
+          <p class="small muted">Drag each assignment to match its due date. Score updates as you go.</p>
+          <div class="drag-area" id="dragMatch"></div>
+          <p><strong>Score:</strong> <span id="matchScore">0</span> / 6</p>
+        </div>
+        <div class="card">
+          <h3>Flashcards: Key Policies</h3>
+          <div class="grid" id="flashcards"></div>
+          <p class="small muted">Click a card to flip.</p>
+        </div>
+        <div class="card">
+          <h3>Syllabus Bingo</h3>
+          <p class="small muted">Print‑friendly icebreaker. Mark items as you find them.</p>
+          <div id="bingo" class="grid" style="grid-template-columns: repeat(5, 1fr); gap:6px;"></div>
+          <button class="btn" id="newBingo">New Board</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span class="badge"><span class="dot"></span> Built for EDSE 150 • Interactive Syllabus</span>
+    </footer>
+  </main>
+
+  <script>
+    // Tab navigation
+    const tabs = document.querySelectorAll('.bar button');
+    const sections = document.querySelectorAll('main section');
+    tabs.forEach(btn => btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      sections.forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+      saveProgress();
+    }));
+
+    // Quiz data (derived from syllabus)
+    const quizData = [
+      { q: "Where are office hours held and when?", choices: ["Online, Tue/Thu 2–3 PM", "TC 357, Noon–1 PM Mon or Wed", "RB 101, 8–9 AM daily"], a: 1 },
+      { q: "When is the EDSE 150 section meeting time?", choices: ["TR 8:00–9:15", "MWF 9:00–9:50", "Online asynchronous"], a: 1 },
+      { q: "Late work without prior approval is…", choices: ["Accepted anytime with no penalty", "Penalized 1 full letter grade per day", "Penalized 1/2 letter grade per day; not accepted after 2 weeks"], a: 2 },
+      { q: "Clinical experience completion is…", choices: ["Optional; extra credit", "Required; failure results in failing the course", "Only for graduate students"], a: 1 },
+      { q: "Standard submission format for written assignments:", choices: [".pdf uploads to email", ".doc/.docx via Canvas", "Handwritten papers"], a: 1 },
+      { q: "Minimum grade to pass EDSE 150:", choices: ["C", "C-", "B-"], a: 0 },
+      { q: "Field observation analysis papers total points:", choices: ["100", "200", "400"], a: 1 },
+      { q: "Background check vendor used:", choices: ["CastleBranch", "CertiCheck", "SafeSchools"], a: 0 },
+      { q: "Final portfolio is aligned to:", choices: ["InTASC Standards", "Common Core only", "AP Frameworks"], a: 0 },
+      { q: "Philosophy of Education final due date:", choices: ["11/30", "10/15", "12/8"], a: 0 }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz');
+      container.innerHTML = "";
+      quizData.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = 'qa';
+        div.innerHTML = `<p><strong>Q${i+1}.</strong> ${item.q}</p>` + item.choices.map((c, idx) => `
+          <label><input type="radio" name="q${i}" value="${idx}"> ${c}</label>
+        `).join("");
+        container.appendChild(div);
+      });
+    }
+    renderQuiz();
+
+    document.getElementById('gradeQuiz').addEventListener('click', () => {
+      let correct = 0;
+      quizData.forEach((item, i) => {
+        const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+        if (chosen && Number(chosen.value) === item.a) correct++;
+      });
+      const res = document.getElementById('quizResult');
+      res.style.display = 'block';
+      res.innerHTML = correct >= 8
+        ? `✅ Great job! You scored <strong>${correct}/10</strong>.`
+        : `➕ Keep at it! You scored <strong>${correct}/10</strong>. Review the tabs and try again.`;
+      saveProgress();
+    });
+
+    // Drag & Match
+    const matches = [
+      ["Letter of Introduction", "August 2025"],
+      ["Lesson Plan (first draft)", "10/23"],
+      ["Lesson Plan (final)", "11/16"],
+      ["Philosophy of Education (final)", "11/30"],
+      ["Field Paper #1", "9/28/25"],
+      ["Educational Portfolio", "12/8"]
+    ];
+
+    function shuffle(arr) { return arr.sort(() => Math.random() - 0.5); }
+
+    function renderDragMatch() {
+      const area = document.getElementById('dragMatch');
+      area.innerHTML = "";
+      const colA = document.createElement('div');
+      const colB = document.createElement('div');
+      colA.className = 'dropzone'; colB.className = 'dropzone';
+      colA.style.padding='0'; colB.style.padding='0'; colA.style.border='none'; colB.style.border='none';
+
+      const listA = document.createElement('div');
+      const listB = document.createElement('div');
+      listA.className = 'draggable'; listB.className = 'draggable';
+
+      shuffle(matches.slice()).forEach(([a, d]) => {
+        const el = document.createElement('div');
+        el.className = 'draggable';
+        el.textContent = a;
+        el.draggable = true;
+        el.dataset.key = a;
+        listA.appendChild(el);
+      });
+
+      shuffle(matches.slice()).forEach(([a, d]) => {
+        const dz = document.createElement('div');
+        dz.className = 'dropzone';
+        dz.dataset.target = d;
+        dz.textContent = d;
+        listB.appendChild(dz);
+      });
+
+      colA.appendChild(listA); colB.appendChild(listB);
+      area.appendChild(colA); area.appendChild(colB);
+
+      let dragged = null;
+      area.querySelectorAll('.draggable').forEach(el => {
+        el.addEventListener('dragstart', e => dragged = el);
+        el.addEventListener('dragend', e => dragged = null);
+      });
+      area.querySelectorAll('.dropzone').forEach(zone => {
+        zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('highlight'); });
+        zone.addEventListener('dragleave', e => zone.classList.remove('highlight'));
+        zone.addEventListener('drop', e => {
+          e.preventDefault(); zone.classList.remove('highlight');
+          if (!dragged) return;
+          if (zone.dataset.target) {
+            if (zone.querySelector('.draggable')) return;
+            zone.appendChild(dragged);
+            updateMatchScore();
+            saveProgress();
+          }
+        });
+      });
+    }
+    renderDragMatch();
+
+    function updateMatchScore() {
+      const map = new Map(matches);
+      let score = 0;
+      document.querySelectorAll('#dragMatch [data-target]').forEach(zone => {
+        const child = zone.querySelector('.draggable');
+        if (child && map.get(child.dataset.key) === zone.dataset.target) score++;
+      });
+      document.getElementById('matchScore').textContent = score + " / " + matches.length;
+      return score;
+    }
+
+    // Flashcards
+    const flashData = [
+      ["Late Work Policy", "Due 11:59 PM; ½ letter grade/day late without prior approval; not accepted after 2 weeks."],
+      ["Clinical Experience", "10+ weekly hours across term; Pass/Fail; required to pass course."],
+      ["Submission Format", "Word .doc/.docx uploaded to Canvas assignments unless noted."],
+      ["Minimum Grade", "Minimum of C to pass; course may be repeated once."],
+      ["Background Checks", "CastleBranch national check + EduRisk training prior to placement."],
+      ["Portfolio", "Web-based artifacts aligned to InTASC; due 12/8."]
+    ];
+    function renderFlashcards() {
+      const wrap = document.getElementById('flashcards');
+      wrap.innerHTML = "";
+      flashData.forEach(([front, back], i) => {
+        const card = document.createElement('div');
+        card.className = 'flashcard';
+        card.tabIndex = 0;
+        card.setAttribute('role','button');
+        card.setAttribute('aria-pressed','false');
+        card.dataset.state = 'front';
+        card.innerHTML = `<strong>${front}</strong><div class="muted small">Click to flip</div>`;
+        card.addEventListener('click', () => flip(card, front, back));
+        card.addEventListener('keypress', (e) => { if (e.key === 'Enter' || e.key === ' ') flip(card, front, back); });
+        wrap.appendChild(card);
+      });
+    }
+    function flip(card, front, back) {
+      if (card.dataset.state === 'front') {
+        card.dataset.state = 'back';
+        card.setAttribute('aria-pressed','true');
+        card.innerHTML = `<div class="muted small">Policy</div>${back}`;
+      } else {
+        card.dataset.state = 'front';
+        card.setAttribute('aria-pressed','false');
+        card.innerHTML = `<strong>${front}</strong><div class="muted small">Click to flip</div>`;
+      }
+      saveProgress();
+    }
+    renderFlashcards();
+
+    // Bingo
+    const bingoPool = [
+      "Find office hours", "Locate meeting room", "Identify late policy", "Minimum grade to pass",
+      "Name the background check vendor", "Canvas submission format", "Portfolio due date",
+      "Lesson plan draft date", "Lesson plan final date", "Field Paper #1 date",
+      "Email Dr. Yu a question", "Bookmark the Google form", "Read InTASC reference",
+      "Define your philosophy", "Review ISTE module", "Skim course calendar",
+      "List three enduring understandings", "List three essential questions",
+      "Find OTES website", "Review Freedom of Expression statement", "Check Learning Center hours",
+      "Know Disposition rubric", "Note field log requirement", "Identify case study week"
+    ];
+
+    function newBoard() {
+      const grid = document.getElementById('bingo');
+      grid.innerHTML = "";
+      const picks = shuffle(bingoPool.slice()).slice(0, 24);
+      let idx = 0;
+      for (let r=0; r<5; r++) {
+        for (let c=0; c<5; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'card small';
+          cell.style.minHeight = '70px';
+          if (r === 2 && c === 2) {
+            cell.innerHTML = "<strong>FREE</strong>";
+            cell.dataset.checked = "true";
+            cell.style.outline = "2px solid var(--primary)";
+          } else {
+            cell.textContent = picks[idx++];
+          }
+          cell.addEventListener('click', () => {
+            cell.dataset.checked = cell.dataset.checked === "true" ? "false" : "true";
+            cell.style.outline = cell.dataset.checked === "true" ? "2px solid var(--primary)" : "none";
+            saveProgress();
+          });
+          grid.appendChild(cell);
+        }
+      }
+    }
+    newBoard();
+    document.getElementById('newBingo').addEventListener('click', newBoard);
+
+    // Progress tracking (simple heuristic)
+    function saveProgress() {
+      const progress = {
+        tab: document.querySelector('.bar button.active')?.dataset.tab || 'overview',
+      };
+      localStorage.setItem('edse150_progress', JSON.stringify(progress));
+      updateProgressBar();
+    }
+    function loadProgress() {
+      try {
+        const data = JSON.parse(localStorage.getItem('edse150_progress') || "null");
+        if (!data) return;
+        if (data.tab) {
+          document.querySelector(`.bar button[data-tab="${data.tab}"]`)?.click();
+        }
+      } catch (e) {}
+      updateProgressBar();
+    }
+    function updateProgressBar() {
+      let pct = 0;
+      const visited = new Set(JSON.parse(localStorage.getItem('visited_tabs') || "[]"));
+      visited.add(document.querySelector('.bar button.active')?.dataset.tab || 'overview');
+      localStorage.setItem('visited_tabs', JSON.stringify(Array.from(visited)));
+      pct += Math.min(visited.size, 4) * 20 / 4 * 1;
+      const scoreText = (document.getElementById('matchScore')?.textContent || "0/6").split('/');
+      const got = parseInt(scoreText[0] || "0", 10); const total = parseInt(scoreText[1] || "6", 10);
+      pct += (got/total)*20;
+      document.getElementById('progressBar').style.width = Math.max(5, Math.floor(pct)) + "%";
+    }
+    setTimeout(loadProgress, 0);
+  </script>
+
+  <!-- Chatbot UI -->
+  <button id="chatFab" aria-label="Open syllabus chatbot" title="Ask about the syllabus">💬</button>
+  <div id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle">
+    <div class="chatHead">
+      <div>
+        <strong id="chatTitle">EDSE 150 Syllabus Chat</strong>
+        <div class="small">Ask about policies, dates, assignments, field experience, etc.</div>
+      </div>
+      <button id="chatClose" aria-label="Close">✕</button>
+    </div>
+    <div id="chatBody" class="chatBody" aria-live="polite"></div>
+    <form id="chatForm" class="chatForm">
+      <input id="chatInput" type="text" placeholder="e.g., What is the late work policy?" aria-label="Type your question" required />
+      <button class="btn primary" type="submit">Send</button>
+    </form>
+    <div class="chatFooter small">
+      Tips: Try “office hours”, “CastleBranch”, “disability services”, “grading scale”, “background check”, “portfolio due”, “attendance”.
+    </div>
+  </div>
+
+  <style>
+    #chatFab{
+      position: fixed; right: 18px; bottom: 18px; z-index: 50;
+      border:none; background: var(--primary); color:#fff; width:52px; height:52px;
+      border-radius:50%; box-shadow: 0 6px 16px rgba(0,0,0,.2); cursor:pointer; font-size:22px;
+    }
+    #chatPanel{
+      position: fixed; right: 18px; bottom: 86px; z-index: 50;
+      width: min(420px, calc(100vw - 36px)); max-height: min(70vh, 600px);
+      background:#fff; border:1px solid #e9e9e9; border-radius:16px; box-shadow: 0 12px 30px rgba(0,0,0,.18);
+      display:none; overflow:hidden;
+    }
+    .chatHead{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:12px 14px; border-bottom:1px solid #eee; background:#fff; }
+    #chatClose{ background:transparent; border:none; font-size:18px; cursor:pointer; color:#666; }
+    .chatBody{ padding:10px 12px; height: 360px; overflow:auto; background:#fafafa; }
+    .msg{ display:flex; margin:8px 0; gap:8px; }
+    .msg .bubble{ padding:10px 12px; border-radius:12px; background:white; border:1px solid #eee; max-width: 85%; }
+    .msg.user{ justify-content: flex-end; }
+    .msg.user .bubble{ background: var(--primary); color: white; border-color: var(--primary); }
+    .chatForm{ display:flex; gap:8px; padding:10px; border-top:1px solid #eee; background:#fff; }
+    #chatInput{ flex:1; padding:10px 12px; border-radius:8px; border:1px solid #ddd; }
+    .chatFooter{ padding: 8px 12px; color:#666; background:#fff; }
+    .chip{ display:inline-block; padding:2px 8px; border-radius:999px; background:#f1f1f1; font-size:.8rem; margin-right:6px; }
+  </style>
+
+  <script>
+    // --- Syllabus Chatbot ---
+    const qa = [
+      {
+        keys: ["office hours","hours","meet","when can i meet","appointment"],
+        a: "Office hours are Noon–1:00 PM on Monday or Wednesday in TC 357, or by appointment. You can also email henry.yu@bsu.edu to schedule."
+      },
+      {
+        keys: ["email","contact","instructor","phone","where is your office","room"],
+        a: "Instructor: Dr. Henry Yu • Office: TC 357 • Phone: (765) 285‑2719 • Email: henry.yu@bsu.edu • Class meets M/W/F 9:00–9:50 in TC 722."
+      },
+      {
+        keys: ["late work","late policy","deadline","11:59","penalty","due"],
+        a: "Assignments are due by 11:59 PM on the assigned date via Canvas. Without prior approval through the linked Google form, late work is penalized ½ letter grade per day and is not accepted after two weeks."
+      },
+      {
+        keys: ["minimum grade","pass","repeat","c-","grade to pass","c or higher"],
+        a: "You must earn at least a C to pass EDSE 150. The course may be repeated once."
+      },
+      {
+        keys: ["grading scale","grades","percentage","a b c d f","scale"],
+        a: "Grading scale: A 90–100 • B 80–89 • C 75–79 • C‑ 70–74.9 • D 60–69 • F below 60. Plus/minus may be used at the instructor’s discretion."
+      },
+      {
+        keys: ["background check","castlebranch","criminal","edurisk","field placement","field experience requirements"],
+        a: "Before field placement, you must complete a national background check through CastleBranch and the EduRisk training (“Protecting Children from Sexual Misconduct”). Placement requests are processed only after these are completed."
+      },
+      {
+        keys: ["field experience","clinical","observations","pass fail","log","mentor"],
+        a: "Clinical experience: about 1 hour/week for at least 10 weeks in a middle or high school. You’ll observe, assist with planning/small‑group instruction, complete 4 analysis papers, and maintain a mentor‑signed field log. It’s Pass/Fail and required to pass the course."
+      },
+      {
+        keys: ["attendance","absences","policy","on time","mandatory"],
+        a: "Attendance is mandatory. Excessive absences may have academic consequences, including course failure. Email the instructor and/or mentor teacher in advance if you must miss class or field."
+      },
+      {
+        keys: ["disability","accommodation","dsd","learning center","tutoring","support"],
+        a: "Disability Services: 765‑285‑5293 or dsd@bsu.edu. The Learning Center offers free tutoring and study strategies: 765‑285‑1006 (NQ 350)."
+      },
+      {
+        keys: ["portfolio","inTASC","finals week","due 12/8","end of term"],
+        a: "End‑of‑term items due 12/8: Educational Portfolio (aligned to InTASC), ISTE module, Disposition self‑evaluation, and Field Experience Log."
+      },
+      {
+        keys: ["lesson plan","draft","final","dates","10/23","11/16"],
+        a: "Lesson Plan timeline: first draft due 10/23 (peer feedback required); final draft due 11/16 via Canvas."
+      },
+      {
+        keys: ["philosophy of education","philosophy","final due","11/30","rough draft"],
+        a: "Philosophy of Education: rough draft due 8/31; final due 11/30."
+      },
+      {
+        keys: ["field paper","analysis paper","paper due","9/28","10/21","11/9","11/23"],
+        a: "Field Observation Analysis Papers (4): #1 due 9/28/25; #2 due 10/21; #3 due 11/9; #4 due 11/23/25."
+      },
+      {
+        keys: ["ai policy","generative ai","chatgpt","ethics"],
+        a: "Some use of generative AI is permitted under specific circumstances or with explicit permission. Any use outside the given permission violates BSU’s Student Academic Ethics Policy."
+      },
+      {
+        keys: ["freedom of expression","civility","beneficence pledge","student code"],
+        a: "We value intellectual diversity and civil discourse. Please review BSU’s Statement on Freedom of Expression, related resources, and the Beneficence Pledge. The Code of Student Rights & Responsibilities applies."
+      }
+    ];
+
+    function score(q, keys){
+      q = q.toLowerCase();
+      let s = 0;
+      keys.forEach(k=>{ if(q.includes(k)) s += (k.length >= 5 ? 2 : 1); });
+      // token overlap
+      const qTokens = q.split(/[^a-z0-9]+/).filter(Boolean);
+      keys.forEach(k=>{ if(qTokens.includes(k)) s += 1; });
+      return s;
+    }
+
+    function answer(query){
+      const q = query.trim();
+      if(!q) return "Please type a question.";
+      // small intents
+      let best = {s:-1, a:null};
+      qa.forEach(item=>{
+        const s = score(q, item.keys);
+        if(s > best.s) best = {s, a:item.a};
+      });
+      if(best.s <= 0){
+        return "I’m not sure yet. Try keywords like “late work”, “attendance”, “CastleBranch”, “grading scale”, or “portfolio.” You can also email Dr. Yu at henry.yu@bsu.edu.";
+      }
+      return best.a;
+    }
+
+    function pushMsg(text, who="bot"){
+      const body = document.getElementById('chatBody');
+      const wrap = document.createElement('div');
+      wrap.className = 'msg ' + (who === 'user' ? 'user' : 'bot');
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.innerHTML = text;
+      wrap.appendChild(bubble);
+      body.appendChild(wrap);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function initChat(){
+      const fab = document.getElementById('chatFab');
+      const panel = document.getElementById('chatPanel');
+      const close = document.getElementById('chatClose');
+      fab.addEventListener('click', ()=>{
+        panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+        if(panel.style.display === 'block' && !panel.dataset.boot){
+          pushMsg("Hi! I can answer quick questions about the EDSE 150 syllabus. Ask me about office hours, late work, field experience, grading, and more.");
+          panel.dataset.boot = "1";
+        }
+      });
+      close.addEventListener('click', ()=> panel.style.display='none');
+
+      const form = document.getElementById('chatForm');
+      const input = document.getElementById('chatInput');
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const q = input.value.trim();
+        if(!q) return;
+        pushMsg(q, "user");
+        input.value = "";
+        setTimeout(()=>{
+          const a = answer(q);
+          pushMsg(a, "bot");
+        }, 100);
+      });
+    }
+    initChat();
+  </script>
+
+</body>
+</html>
